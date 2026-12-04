@@ -24,16 +24,18 @@ A .NET 8 REST API for employee management. The project demonstrates JWT authenti
 ## Run locally
 
 1. Open a terminal in the **Employee API Server** project directory.
-2. Configure a JWT signing secret with .NET User Secrets. Use a randomly generated value of at least 32 UTF-8 bytes; do not commit it to the repository:
+2. Initialize .NET User Secrets and configure a randomly generated JWT signing secret of at least 32 UTF-8 bytes. Replace the example value locally; do not commit the secret.
 
-   - **dotnet user-secrets init**
-   - **dotnet user-secrets set "Jwt:SigningKey" "<your-random-secret-of-at-least-32-bytes>"**
+   dotnet user-secrets init
+
+   dotnet user-secrets set "Jwt:SigningKey" "YOUR_RANDOM_SECRET_HERE"
 
    Alternatively, set the environment variable **Jwt__SigningKey**.
 3. Restore and run the API:
 
-   - **dotnet restore**
-   - **dotnet run**
+   dotnet restore
+
+   dotnet run
 
 The API fails at startup if the signing key is missing or too short. Swagger is enabled in the Development environment.
 
